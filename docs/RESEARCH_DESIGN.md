@@ -25,7 +25,12 @@ continuous prices. In Zambia they are harder, because there are few secondary
 market prices, auction yields are partly managed by the issuer, and yield moves
 of 500–1,000 basis points in a year are common.
 
-## 2. Research questions
+## 2. Objective and research questions
+
+**Overarching objective.** To establish what GRZ bonds are worth, how much their
+value can change when yields move, and whether holding long bonds has been
+rewarded, using only public Bank of Zambia data. The three questions below are
+the supporting objectives; every analysis in the repository answers one of them.
 
 * **RQ1 (valuation).** Can GRZ bonds be valued accurately from public auction
   data, and what do yield, duration, convexity and the call feature imply about

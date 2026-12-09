@@ -13,11 +13,13 @@ quiz questions with model answers. Cover the answers, answer out loud, then chec
 > files. I first checked my pricing engine against BoZ's own published prices.
 > It matches 93% of new issues exactly. Then I fitted yield curves, tested what
 > drives them, and stress-tested a bond portfolio. The main findings: the short
-> end follows the policy rate, but the long end was driven by sovereign risk,
-> with about 8.6 points of extra spread between the 2020 default and the 2024
-> restructuring. The slope of the curve does not forecast rates. And with Zambian
-> shock sizes, duration alone overstates losses by up to 6 points, so convexity
-> and full repricing matter."
+> end follows the policy rate, but the long end does not. After the 2020 default
+> the long end stood 6 to 9 points further above bills than policy and inflation
+> explain, which fits a sovereign-risk premium, though I can't rule out supply
+> effects. The slope of the curve does not forecast rates. And Zambia's worst
+> year of rate moves would cost banks about K8.4 to 9.4 billion on their bond
+> holdings, whatever tenor mix I assume. With shocks that size, duration alone
+> overstates losses by about 6 points, so convexity and full repricing matter."
 
 ---
 
@@ -41,6 +43,52 @@ quiz questions with model answers. Cover the answers, answer out loud, then chec
 | HAC (Newey–West) SEs | Standard errors robust to autocorrelation and heteroskedasticity | All regressions |
 | UIP | High-yield currency should depreciate by the rate gap | Carry analysis |
 | IRRBB | Interest rate risk in the banking book (Basel) | +400 bp cap |
+
+---
+
+## 2b. The key methods in plain terms
+
+Each method: what it does, why it is here, how it works, what it showed, its
+limits, and a one-line interview answer.
+
+**Bond pricing and yield to maturity.** *What:* turns a coupon, a maturity and a
+yield into a price. *Why:* every other result depends on prices being right.
+*How:* discount each semi-annual coupon and the principal at y/2 per half-year;
+the yield is the rate that makes that sum equal the price (found by root-finding).
+*Result:* reproduces BoZ's own price exactly for 93% of first-time sales; re-checked
+with the textbook annuity formula in the audit. *Limits:* re-openings need the
+exact settlement and coupon dates, so they do not match exactly. *Say:* "I
+validated my pricer against the central bank's published prices before trusting
+anything built on it."
+
+**Duration and convexity.** *What:* duration is the % price change for a 1-point
+yield change; convexity corrects for the curve in the price–yield line. *Why:*
+the standard way banks measure rate risk. *How:* PV-weighted time to cash flows,
+divided by (1 + y/2); convexity is the second derivative. *Result:* for Zambian-size
+moves duration alone overstates losses by up to 6 points. *Limits:* both are
+approximations; full repricing is exact. *Say:* "Duration is a tangent line; with
+800 bp moves the curve bends away from it."
+
+**Nelson–Siegel curve.** *What:* a smooth curve with three factors (level, slope,
+curvature) fitted to bill and bond yields. *Why:* to get a yield for any maturity
+and a zero-coupon curve. *How:* least squares on price errors scaled by duration,
+with the decay parameter chosen on a grid. *Result:* average error about 1 point,
+mostly where bills meet bonds; used only for robustness and one interpolated
+yield. *Limits:* a smooth curve can't fit a segmented market. *Say:* "The errors
+tell you bills and bonds are partly separate markets."
+
+**Regression with Newey–West (HAC) errors and a period dummy.** *What:* tests
+whether the term spread was higher in a period, holding policy and inflation
+fixed. *Why:* to test H2. *How:* OLS; HAC standard errors because quarterly
+spreads are persistent. *Result:* +8.6 points, robust to window choice once the
+window starts after mid-2020. *Limits:* a dummy measures a period, not a cause.
+*Say:* "It's a conditional difference in means; the cause is my interpretation."
+
+**Scenario analysis with full repricing.** *What:* revalues a portfolio after a
+yield shock. *Why:* this is what IRRBB stress tests do. *How:* reprice each bond
+at its new yield and compare. *Result:* worst-year loss K8.4–9.4 bn for banks
+under every holding assumption. *Limits:* banks' actual holdings and accounting
+are not public. *Say:* "I show a range because the holdings aren't published."
 
 ---
 
@@ -121,6 +169,16 @@ quiz questions with model answers. Cover the answers, answer out loud, then chec
 > only widened after the default, when bill yields fell back and long yields
 > stayed above 30%. So the premium is specific to duration after the default.
 
+**Q11b. Didn't you just pick the window that gives the biggest number?**
+> I picked it from events, the default and the exchange settlement, before
+> estimating. Then I checked: I re-ran the regression for 132 combinations of
+> start and end quarters. Every window starting from mid-2020 gives 6.3 to 9.3
+> points and is significant. Windows starting in 2019 are weaker, for the reason
+> in Q11. I also slid a window of the same length across the whole sample:
+> before 2019 the effect is about −4 points. One thing the check changed: the wide
+> spread did not end at the June 2024 exchange, it lasted into 2025, so I no
+> longer describe it as "default to exchange".
+
 **Q12. Explain your expectations-hypothesis test and what b = −0.35 means.**
 > Under the EH, 2 × (2y − 1y) is the expected change in the 1-year rate over a
 > year, so regressing the actual change on it should give b = 1. I got −0.35,
@@ -163,8 +221,18 @@ quiz questions with model answers. Cover the answers, answer out loud, then chec
 **Q18. Why use Zambia's historical worst 12 months as a scenario instead of just Basel's 400 bp?**
 > Because a 200 bp move happens in about half of all years in Zambia and
 > 12-month rises above 400 bp occur at every tenor at the 95th percentile. The
-> worst year (Apr 2018–Apr 2019) averaged +877 bp, costing about 21.6%, or
-> K8.6 bn on banks' holdings. A stress test should reflect the local distribution.
+> worst year (Apr 2018–Apr 2019) averaged +877 bp, costing about 21–24%, or
+> K8.4–9.4 bn on banks' holdings. A stress test should reflect the local distribution.
+
+**Q18b. You don't know what banks hold. How can you put a kwacha number on their loss?**
+> I can't pin it down, so I give a range. My first version treated every bond as
+> a new par bond with its full original tenor, which overstates duration, because
+> a "10-year" bond sold in 2019 has about three years left. So I rebuilt the
+> portfolio from the 279 bonds actually sold at auctions since 2017, each with its
+> real coupon and remaining maturity. Duration fell from 4.6 to 3.3, and the
+> +400 bp loss from K6.4 bn to K4.7 bn. For the historical shock the answer barely
+> moves (K8.4–9.4 bn) because that shock hit short tenors hardest, so a short
+> book was no safer.
 
 **Q19. Banks hold these bonds at amortised cost. So is the loss real?**
 > Economically yes: the bonds are worth less. In accounting, bonds held to
@@ -175,7 +243,8 @@ quiz questions with model answers. Cover the answers, answer out loud, then chec
 > public.
 
 **Q20. Long bonds beat bills by about 6 points a year. Is there a term premium?**
-> On average ex post, yes, but t ≈ 1.4, so it is not statistically significant,
+> On average ex post, yes, but t ≈ 1.4 (1.2 with Newey–West errors, which allow
+> for the autocorrelation created by carried-forward yields), so it is not statistically significant,
 > and it is uneven: bonds lost to bills in 2013–2018, and 2024–2026 alone gave
 > +23 points a year. That is a peso problem. The sample ends after a successful
 > restructuring. Had it failed, the same backtest would show losses.
@@ -212,9 +281,9 @@ quiz questions with model answers. Cover the answers, answer out loud, then chec
 **"Why only Python? Your portfolio says you use EViews and Stata."**
 > Python suits this project: pricing, root-finding and curve fitting are
 > programming tasks. SQL was used for the auction database and quality checks. I
-> also wrote an EViews program replicating the H1–H3 regressions
-> (`eviews/term_structure_tests.prg`). It wasn't run in the build environment,
-> and the README says so.
+> also wrote an EViews program for the H1–H3 regressions
+> (`eviews/term_structure_tests.prg`). I haven't been able to run it, so it is
+> labelled untested and I don't claim EViews results from it.
 
 **"What would you do next?"**
 > (1) Get LuSE secondary-market trades to test how far auction yields deviate
@@ -227,7 +296,8 @@ quiz questions with model answers. Cover the answers, answer out loud, then chec
 ## 7. Numbers to remember
 
 * 93% of new-issue prices reproduced exactly. Re-issues within 3 bp.
-* Policy → 364-day: 0.92. Stress spread: +8.6 pp. EH slope: −0.35.
-* Portfolio duration 4.62, convexity 34.6. +400 bp → −16.0%. Worst year → −21.6% (K8.6 bn for banks).
+* Policy → 364-day: 0.92. Stress spread: +8.6 pp (6.3–9.3 for windows starting after mid-2020). EH slope: −0.35.
+* Portfolio duration 4.62 (3.30 for bonds actually issued), convexity 34.6. +400 bp → −11.7% to −16.0% (K4.7–6.4 bn for banks). Worst year → about −21% (K8.4–9.4 bn).
+* Nelson–Siegel error about 1 point on average, about 0.4 in 2025–26.
 * 10-year excess return over bills ≈ 5.9 pp a year (t = 1.4); 2024–2026: +23 pp a year.
 * November 2026: 10-year 14.5%, inflation 6.3%, policy rate 10.75%.

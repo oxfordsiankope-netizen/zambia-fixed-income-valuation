@@ -14,28 +14,39 @@
    to within K0.01 per K100. For the November 2026 re-issues, which carry
    accrued interest, the error is K0.006 (7-year) to K0.15 (15-year) per K100,
    or less than 3 basis points in yield.
-2. **The short end follows the BoZ Policy Rate. The long end follows sovereign
-   risk.** A one-point change in the policy rate goes with a 0.92-point change in
-   the 364-day bill yield in the same quarter (p = 0.009). It has no reliable
-   link to the 10-year yield over 2013–2026. Between the November 2020 default and
-   the June 2024 Eurobond exchange, the 10-year minus 1-year spread averaged
-   10.3 points, against 1.8 points in other quarters. After controlling for the
-   policy rate and inflation the stress-period difference is 8.6 points (p < 0.001).
+2. **The short end follows the BoZ Policy Rate. The long end did not, and was
+   unusually far above the short end after the 2020 default.** A one-point change
+   in the policy rate goes with a 0.92-point change in the 364-day bill yield in
+   the same quarter (p = 0.009). It has no reliable link to the 10-year yield over
+   2013–2026. Between the November 2020 default and the June 2024 Eurobond
+   exchange, the 10-year minus 1-year spread averaged 10.3 points, against 1.8
+   points in other quarters. After controlling for the policy rate and inflation
+   the difference is 8.6 points (p < 0.001). The result holds for every window
+   that starts after mid-2020 (6.3 to 9.3 points), but not for windows that start
+   in 2019, and the wide spread lasted into early 2025 rather than ending with the
+   exchange. The timing fits a sovereign-risk premium, but heavy domestic bond
+   supply, foreign investors leaving and low bill rates fit it too; the data
+   cannot separate them (Section 6, H2).
 3. **The expectations hypothesis is clearly rejected.** A steep curve did *not*
    predict rising short rates. The slope coefficient is −0.35 against a
    theoretical value of 1 (t = −9.4). The spread mainly measures a time-varying
    risk premium.
 4. **Interest-rate risk is large, and duration alone misstates it.** A portfolio
-   with the tenor mix of the outstanding stock has a modified duration of 4.6. A
-   +400 bp parallel shock (the Basel cap) costs 16.0% of value. Zambia's worst
-   12-month move (April 2018 to April 2019, +877 bp on average) would cost 21.6%,
-   about K8.6 billion on commercial banks' K39.9 billion of GRZ bonds. Duration
-   alone overstates that loss by 5.9 points. Adding convexity cuts the error to
-   1.3 points.
+   with the tenor mix of the outstanding stock, valued as new par bonds, has a
+   modified duration of 4.6, and a +400 bp parallel shock (the Basel cap) costs
+   16.0% of value. Valuing instead the bonds actually sold at 2017–2026 auctions,
+   with their real coupons and remaining maturities, gives a duration of 3.3 and a
+   loss of 11.7%. So the +400 bp loss on banks' K39.9 billion of GRZ bonds is
+   **K4.7 to 6.4 billion**, depending on what banks hold, which is not published.
+   Zambia's worst 12-month move (April 2018 to April 2019, +877 bp on average)
+   costs about 21–24% under every holding assumption tested, **about K8.4 to 9.4
+   billion**, because that shock hit short tenors hardest. Duration alone
+   overstates the loss by 5.9 points; adding convexity cuts the error to 1.3
+   points.
 5. **Duration risk was rewarded on average, but unevenly.** From 2013 to October
    2026, 10-year bonds returned 26.4% a year (13.5% real) against 20.8% for
    rolling 364-day bills. The excess return is not statistically significant
-   (t = 1.4). Most of it came in 2024–2026, when 10-year bonds returned 44% a year
+   (t = 1.4, or 1.2 with autocorrelation-robust errors). Most of it came in 2024–2026, when 10-year bonds returned 44% a year
    as the restructuring, disinflation and the return of foreign investors
    re-priced sovereign risk. In 2013–2018 bonds earned *less* than bills.
 6. **Published auction yields understate risk in stress periods.** In 2019–2020
@@ -223,6 +234,21 @@ remaining lives. A smooth no-arbitrage curve is a simplification for Zambia,
 and anyone using it to value a portfolio should know it can be 1–2 points off for
 a given tenor.
 
+The errors also have a pattern (`results/ns_errors_by_tenor.csv`). On average
+the fitted curve sits 72 bp *below* the observed 364-day bill and about 50 bp
+*above* the observed 2- and 3-year bonds. A smooth curve cannot bend sharply
+enough at the point where the bill market ends and the bond market begins, which
+is the same segmentation the PCA below picks up. The fit is worst in 2014–2016
+and 2019 (median RMSE 146–191 bp) and best in 2025–2026 (about 40 bp).
+
+How much this matters for the results: the fitted curve is used only as a
+robustness check (H2, H3) and to read off the 5-year yield in November 2026,
+when the fit is good (RMSE 37 bp in 2026). Dropping the 25 months with RMSE above
+150 bp leaves the robustness results unchanged: the H2 stress effect on fitted
+zero rates is 11.1 points (11.4 with all months), and the H3 slope is −0.49 in
+both cases (`results/ns_robustness_good_fit.csv`). The main hypothesis tests use
+observed yields, not the fitted curve.
+
 **Principal components.** In 2013–2022 (76 months with all tenors), the first
 component, a roughly parallel shift, explains 51% of monthly yield changes. The
 second (19%) is almost entirely the 364-day bill moving against the bonds, and
@@ -270,7 +296,7 @@ factor, would work much less well in Zambia than in deep markets.
   sample is short, and the policy rate is itself a response to inflation and
   exchange-rate shocks, so these are associations, not causal effects.
 
-### H2. A sovereign-risk premium in the term spread
+### H2. An extra long-end premium after the default
 
 **Table 4. 10-year minus 364-day spread (quarterly means, pp; HAC errors)**
 
@@ -282,6 +308,39 @@ factor, would work much less well in Zambia than in deep markets.
 | Nelson–Siegel zero-rate spread (robustness) | 0.33 (0.31) | −0.13 (0.12) | **11.40** (1.43)*** | 0.69 |
 
 *Source: `results/h2_term_spread.csv`. n = 55 quarters.*
+
+**How sensitive is this to the choice of window?** The 2020Q4–2024Q2 window
+was chosen from events (the default and the exchange settlement), not from the
+data. Even so, a reader should ask whether another reasonable window would give
+a different answer. `scripts/06_robustness.py` re-estimates the regression for
+every start quarter from 2019Q1 to 2021Q4 combined with every end quarter from
+2023Q2 to 2025Q4 (132 windows; `results/h2_window_sensitivity.csv`):
+
+| Window starts | Windows | Stress coefficient (range, pp) | Significant at 5% |
+|---|---|---|---|
+| 2019Q1 to 2020Q1 | 55 | 0.9 to 7.7 | 64% |
+| 2020Q2 to 2021Q4 | 77 | 6.3 to 9.3 | 100% (largest p = 0.007) |
+
+A second check slides a 15-quarter window (the length of the baseline) across
+the whole sample (`results/h2_placebo_windows.csv`). Windows that lie mostly
+before 2019 give a *negative* coefficient of about −4 points, because the spread
+was small or inverted then. Every window covering most of 2021–2023 gives +6 to
++9 points.
+
+What this does and does not show:
+
+* The finding is not an artefact of one hand-picked window. The spread was
+  unusually wide relative to policy and inflation in every window centred on
+  2021–2023.
+* The effect does not switch off at the June 2024 exchange. Windows ending in
+  2025 still give about 7 points, and the quarterly spread only fell below 5
+  points in mid-2025. So "until the exchange" describes the hypothesis, not the
+  data.
+* Most of the widening came from the *short* end. Bill yields fell from 25–29%
+  in 2020–2021 to 13.5–16% from late 2021, while 10-year yields stayed at 25–28%.
+* The dummy marks a period, not a cause. Anything that happened in those
+  quarters loads onto it. Calling it a "sovereign-risk premium" is an
+  interpretation that the timing supports, not a measurement.
 
 **Interpretation.** The spread averaged 10.3 points in the default-to-exchange
 period and 1.8 points otherwise. Holding the policy rate and inflation fixed,
@@ -374,7 +433,8 @@ fitted curve at 13.70%. Portfolio modified duration is 4.62 and convexity is 34.
 | **Historical worst 12 months (Apr 2018–Apr 2019)** | **+877** | **−21.59%** | **−27.50%** | **−20.27%** | **−5.91 pp** | **8.6** |
 
 *Source: `results/portfolio_scenarios.csv`. Bank losses assume banks hold the
-same tenor mix as the outstanding stock.*
+same tenor mix as the outstanding stock, valued as new par bonds (see 7.3 for
+how much that assumption matters).*
 
 **Interpretation.**
 * *H4 is supported.* Duration alone errs by 0.2 points for a 100 bp move and by
@@ -385,7 +445,8 @@ same tenor mix as the outstanding stock.*
   shock sizes, duration-only risk reports are not good enough, and full
   repricing is cheap enough to be standard.
 * *Size relative to banks.* Under the historical scenario banks would lose about
-  K8.6 billion of economic value. Whether this threatens solvency depends on
+  K8.4–9.4 billion of economic value (K8.6 billion in Table 7; the range comes
+  from Section 7.3). Whether this threatens solvency depends on
   bank capital and on accounting. Bonds held at amortised cost (IFRS 9
   "hold to collect") do not show the loss in profit or capital immediately. It
   appears only if the bank must sell, for example to meet deposit outflows. This
@@ -395,6 +456,43 @@ same tenor mix as the outstanding stock.*
 * *Who benefits from cuts.* The mirror image explains 2026. The same convexity
   that cushions losses makes gains larger than duration predicts. Holders of long
   GRZ bonds through the 2025–2026 rally gained more than a linear model would show.
+
+### 7.3 How much does the holding assumption matter?
+
+Table 7 makes two simplifications. It uses the tenor mix of *all* outstanding
+bonds, because banks' own mix is not published. And it values each tenor as a
+new par bond with its full original life, although a "10-year" bond sold in 2019
+has only about three years left. The second simplification overstates duration.
+
+To test both, `scripts/06_robustness.py` repeats the scenarios for (a) three
+alternative tenor mixes and (b) the 279 bonds actually sold at the 2017–2026
+auctions and still outstanding, each priced with its real coupon and remaining
+maturity off the November 2026 curve. These bonds have K134 billion of face
+value, 63% of the K212 billion outstanding; bonds sold before 2017 are not in the
+parsed auction files and would have shorter remaining lives still.
+
+**Table 7b. Scenario returns and losses on banks' K39.9 bn under different holdings**
+
+| Holdings assumed | Mod. duration | +400 bp | Loss (K bn) | Worst 12m (+877 bp) | Loss (K bn) |
+|---|---|---|---|---|---|
+| Baseline (Table 7): outstanding mix, new par bonds | 4.62 | −16.0% | 6.4 | −21.6% | 8.6 |
+| Bonds actually sold 2017–2026, real coupons and remaining life | 3.30 | −11.7% | 4.7 | −21.0% | 8.4 |
+| Equal weight across 2–15 years | 3.85 | −13.6% | 5.4 | −22.7% | 9.0 |
+| Short-heavy (60% in 2–3 years) | 2.99 | −10.9% | 4.3 | −23.6% | 9.4 |
+| Long-heavy (60% in 10–15 years) | 4.69 | −16.3% | 6.5 | −21.2% | 8.4 |
+
+*Source: `results/portfolio_tenor_mix_sensitivity.csv`.*
+
+Two conclusions follow:
+
+* For a **parallel** shock, the holding assumption matters a lot. The baseline
+  overstates duration by about 40% relative to the bonds actually issued, so the
+  +400 bp loss is better stated as a range, K4.7 to 6.4 billion.
+* For the **historical** shock, it hardly matters: K8.4 to 9.4 billion in every
+  case. The 2018–2019 move raised 2- and 3-year yields far more than 10- and
+  15-year yields, so short-heavy books lose as much as long-heavy ones. That is
+  itself a useful point for a bank treasurer: shorter bonds were not a hedge in
+  Zambia's worst year.
 
 ## 8. Has duration risk been rewarded?
 
@@ -418,7 +516,9 @@ same tenor mix as the outstanding stock.*
 * On average long bonds paid 4–6 points a year more than bills. That is a
   positive ex-post term premium, in line with H2's evidence of a sizeable
   risk premium. With t-statistics around 1.3–1.4 it is **not statistically
-  distinguishable from zero**. Thirteen years of very volatile returns are too
+  distinguishable from zero**. Because carried-forward yields make monthly
+  returns autocorrelated, the table file also reports Newey–West t-statistics
+  (12 lags), which are lower again (0.9–1.2 for the 5- to 15-year bonds). Thirteen years of very volatile returns are too
   few to prove a premium exists.
 * The premium was not earned steadily. In 2013–2018, a period of rising yields,
   bonds lost to bills. Most of the full-sample excess comes from 2024–2026, a
@@ -432,7 +532,8 @@ same tenor mix as the outstanding stock.*
   roughly in half. In 2024–2026 the kwacha's appreciation (from K27.89 at the end
   of 2024) *added* to dollar returns: 10-year bonds returned 57% a year in dollars.
 
-**Carry versus depreciation (uncovered interest parity).** Over 155 months, the
+**Supplementary: carry versus depreciation (uncovered interest parity).** This
+looks at the same reward question from a dollar-based investor's side. Over 155 months, the
 364-day kwacha yield exceeded the US 1-year yield by 17.6 points on average.
 Average 12-month depreciation was 13.1%. A dollar investor in bills earned an
 excess of about 9.1 points a year, but positive in only 54% of months. The UIP
@@ -462,8 +563,9 @@ the 2015 and 2020 depreciations wiped out years of carry within months.
    bond and ignore roll-down and reinvestment timing. With 200–1,000 bp moves,
    third-order effects are small relative to the first two (the scenario results
    show duration + convexity within 1.3 points even for +877 bp).
-5. **No secondary-market prices, no investor-level holdings.** Bank exposure
-   assumes the market tenor mix. Bank capital and accounting treatment are not
+5. **No secondary-market prices, no investor-level holdings.** Banks' tenor mix
+   is not published, so bank losses are shown as a range across holding
+   assumptions (Section 7.3). Bank capital and accounting treatment are not
    public, so solvency effects are not estimated.
 6. **Short, crisis-rich sample.** Fifty-odd quarters containing one default and
    one restructuring cannot pin down a term premium or a policy elasticity
@@ -477,12 +579,17 @@ the 2015 and 2020 depreciations wiped out years of carry within months.
   bonds, so yield to worst (yield to the first call date) is the relevant yield,
   0.4–0.9 points below the quoted yield. At 15–17% yields, durations are short
   (5–6 years even at 20-year maturity).
-* **RQ2.** The bill market follows the BoZ Policy Rate. The long end was dominated
-  by sovereign risk: an extra spread of about 8.6 points from the default to the
-  Eurobond exchange, which then compressed. The slope of the curve does not
-  forecast policy. It mostly measures risk.
+* **RQ2.** The bill market follows the BoZ Policy Rate; the long end does not.
+  After the 2020 default the 10-year yield stood 6–9 points further above the
+  bill yield than policy and inflation explain, for every window starting after
+  mid-2020, and the gap only closed in 2025. The timing points to a sovereign-risk
+  premium, but supply, foreign exits and low bill rates cannot be ruled out. The
+  slope of the curve does not forecast policy rates.
 * **RQ3.** Rate risk is large: one year in two brings a move above 200 bp, and the
-  worst observed year would cost about a fifth of a bond portfolio's value.
+  worst observed year would cost about a fifth of a bond portfolio's value
+  (K8.4–9.4 billion for banks under every holding assumption tested). A +400 bp
+  parallel shock would cost K4.7–6.4 billion, depending on banks' unpublished
+  tenor mix.
   Duration-only measures overstate such losses by up to 6 points. Duration risk
   earned 4–6 points a year over bills on average, but unevenly and not
   significantly, and largely from the 2024–2026 re-pricing.

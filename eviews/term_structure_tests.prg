@@ -1,13 +1,25 @@
 ' term_structure_tests.prg
 ' EViews replication of hypotheses H1-H3 in docs/RESEARCH_DESIGN.md.
-' NOT EXECUTED: EViews was not available in the environment where this project
-' was built. The Python results in results/ are the reference; running this
-' program is a check that EViews reproduces them.
+' STATUS: UNTESTED. This program has never been run, because EViews was not
+' available where the project was built (re-checked in the December 2026 audit).
+' Treat it as a starting point that may need syntax fixes for your EViews version.
+' The Python results in results/ are the reference; if you run this program,
+' compare its coefficients with results/h1_*.csv, h2_*.csv and h3_*.csv.
+'
+' Things to check when you first run it:
+'   1. Imported series names (EViews renames names that start with a digit).
+'   2. HAC bandwidth. Python uses statsmodels maxlags=4 (H1, H2) and 12 (H3)
+'      with Bartlett weights 1 - j/(L+1). In EViews that corresponds to a fixed
+'      Bartlett bandwidth of L+1 (5 and 13). Set covbw accordingly if the
+'      covlag option is not accepted by your version.
+'   3. H1 uses quarterly AVERAGES of monthly data (copy c=a), as in Python.
 '
 ' Input: data/processed/grz_monthly_panel.csv (built by scripts/02_build_dataset.py)
 ' Run from the repository root: File > Run, or "run eviews\term_structure_tests.prg"
 
 wfopen(type=text) "data\processed\grz_monthly_panel.csv" colhead=1 names=(month) @freq m 2005m01
+' The page takes the file's name; rename it so the page references below (m\..., q\...) work.
+pagerename grz_monthly_panel m
 smpl 2013m01 2026m11
 
 ' Series names in the CSV start with digits, which EViews renames on import.
