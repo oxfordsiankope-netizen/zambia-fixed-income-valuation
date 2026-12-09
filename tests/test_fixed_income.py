@@ -77,3 +77,38 @@ def test_nelson_siegel_recovers_known_curve():
     fit = fit_nelson_siegel(bills, bonds)
     assert fit["rmse"] < 1e-4
     assert ns_zero(10, *fit["params"]) == pytest.approx(ns_zero(10, *true), abs=5e-4)
+
+
+# ---------------------------------------------------------------------------
+# Independent closed-form checks added in the December 2026 audit. They use
+# textbook formulas written separately from the pricing code, so an error in
+# price_from_yield / risk_measures would show up here.
+# ---------------------------------------------------------------------------
+def _annuity_price(c, y, n, f=2):
+    """Closed-form bond price: coupon annuity + discounted principal."""
+    r, N = y / f, n * f
+    return 100 * (c / f) * (1 - (1 + r) ** -N) / r + 100 * (1 + r) ** -N
+
+
+@pytest.mark.parametrize("c,y,n", [(0.09, 0.18, 2), (0.13, 0.2775, 10), (0.14, 0.11, 15), (0.1545, 0.1545, 20)])
+def test_price_matches_closed_form_annuity(c, y, n):
+    assert price_from_yield(c, y, n) == pytest.approx(_annuity_price(c, y, n), abs=1e-9)
+
+
+@pytest.mark.parametrize("y,n", [(0.12, 2), (0.145, 10), (0.1545, 15)])
+def test_par_bond_modified_duration_closed_form(y, n):
+    # For a bond priced at par: D_mod = (1/y) * (1 - (1 + y/2)^(-2n))
+    assert risk_measures(y, y, n)["modified"] == pytest.approx((1 / y) * (1 - (1 + y / 2) ** (-2 * n)), rel=1e-10)
+
+
+def test_robustness_helpers_interpolate_curve_and_shifts():
+    import importlib.util
+    root = pathlib.Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("rob", root / "scripts" / "06_robustness.py")
+    rob = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rob)
+    y0 = {2: 0.12, 3: 0.13, 5: 0.14, 7: 0.15, 10: 0.16, 15: 0.17}
+    assert rob.curve_yield(y0, 4.0) == pytest.approx(0.135)
+    assert rob.curve_yield(y0, 1.0) == pytest.approx(0.12)      # flat below 2 years
+    assert rob.curve_yield(y0, 20.0) == pytest.approx(0.17)     # flat beyond 15 years
+    assert rob.shift_at({2: 0.01, 3: 0.01, 5: 0.02, 7: 0.02, 10: 0.04, 15: 0.04}, 6.0) == pytest.approx(0.02)

@@ -1,0 +1,5 @@
+test,sample,n,coef,se_hac,p
+H2: NS zero spread on stress dummy,all fitted months,55,11.4034,1.4299,0.0000
+H2: NS zero spread on stress dummy,months with NS RMSE <= 150 bp,51,11.0685,1.3868,0.0000
+H3: Campbell-Shiller slope on NS zero rates (EH predicts 1),all fitted months,150,-0.4836,0.3206,0.1315
+H3: Campbell-Shiller slope on NS zero rates (EH predicts 1),months with NS RMSE <= 150 bp,125,-0.4860,0.3854,0.2073

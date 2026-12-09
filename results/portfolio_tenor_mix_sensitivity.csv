@@ -1,0 +1,6 @@
+portfolio,mod_duration,avg_years_left,return %: Parallel +100bp,return %: Parallel +400bp (Basel cap for parallel shocks),return %: Historical worst 12m (Apr 2018-Apr 2019),"return %: PC1 level shock, +2 s.d. over 12m",n_bonds,face_covered_kbn,bank loss K bn: Parallel +100bp,bank loss K bn: Parallel +400bp (Basel cap for parallel shocks),bank loss K bn: Historical worst 12m (Apr 2018-Apr 2019),"bank loss K bn: PC1 level shock, +2 s.d. over 12m"
+"Baseline: outstanding stock by original tenor, valued as new par bonds",4.6218,9.3115,-4.4541,-16.0373,-21.5870,-18.9989,,,1.7752,6.3917,8.6035,7.5720
+Equal weight across 2-15y,3.8473,7.0000,-3.7260,-13.6036,-22.6816,-17.3360,,,1.4850,5.4217,9.0397,6.9092
+"Short-heavy (60% 2-3y, 30% 5-7y, 10% 10-15y)",2.9905,4.5500,-2.9188,-10.8882,-23.5787,-15.0221,,,1.1633,4.3395,9.3973,5.9871
+"Long-heavy (10% 2-3y, 30% 5-7y, 60% 10-15y)",4.6918,9.5500,-4.5193,-16.2492,-21.1500,-19.1655,,,1.8012,6.4761,8.4293,7.6384
+"Bonds actually sold at 2017-2026 auctions (real coupons, remaining maturity)",3.2996,6.1769,-3.2002,-11.7295,-20.9674,-15.5161,279.0000,134.1180,1.2755,4.6748,8.3566,6.1839

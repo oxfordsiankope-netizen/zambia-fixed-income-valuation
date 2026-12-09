@@ -181,6 +181,9 @@ def part_c(p):
                          "ann_vol_pct": x.std() * np.sqrt(12) * 100,
                          "ann_excess_vs_bill_pct": ex.mean() * 12 * 100,
                          "excess_t_stat": (ex.mean() / (ex.std() / np.sqrt(len(ex)))) if col != "bill_364d" else np.nan,
+                         # Newey-West t-stat (12 lags): carried-forward yields make returns autocorrelated
+                         "excess_t_stat_hac12": (sm.OLS(ex, np.ones(len(ex))).fit(cov_type="HAC", cov_kwds={"maxlags": 12}).tvalues.iloc[0]
+                                                 if col != "bill_364d" else np.nan),
                          "worst_month_pct": x.min() * 100,
                          "max_drawdown_pct": ((1 + x).cumprod() / (1 + x).cumprod().cummax() - 1).min() * 100})
     out = pd.DataFrame(rows)
