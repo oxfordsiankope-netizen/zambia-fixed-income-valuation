@@ -1,0 +1,20 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: pip install -r requirements.txt
+      - name: Unit tests (pricing engine)
+        run: python -m pytest -q tests
+      - name: Rebuild datasets and results from committed raw data
+        run: |
+          python scripts/02_build_dataset.py
+          python scripts/03_valuation.py
+          python scripts/04_yield_curve.py
+          python scripts/05_risk_returns.py

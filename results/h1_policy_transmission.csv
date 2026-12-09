@@ -1,0 +1,16 @@
+term,coef,se_hac,t,p,model,n,r2
+const,-0.0501,0.3220,-0.1556,0.8763,d_364d ~ d_policy + d_infl (quarterly),50,0.1336
+policy_rate,0.9182,0.3522,2.6066,0.0091,d_364d ~ d_policy + d_infl (quarterly),50,0.1336
+infl_yoy,0.0948,0.1075,0.8821,0.3777,d_364d ~ d_policy + d_infl (quarterly),50,0.1336
+const,-0.0188,0.3591,-0.0523,0.9583,d_5y ~ d_policy + d_infl (quarterly),50,0.1297
+policy_rate,0.3801,0.2981,1.2748,0.2024,d_5y ~ d_policy + d_infl (quarterly),50,0.1297
+infl_yoy,0.2227,0.0407,5.4673,0.0000,d_5y ~ d_policy + d_infl (quarterly),50,0.1297
+const,0.1213,0.3623,0.3348,0.7378,d_10y ~ d_policy + d_infl (quarterly),50,0.0635
+policy_rate,-0.4313,0.6811,-0.6332,0.5266,d_10y ~ d_policy + d_infl (quarterly),50,0.0635
+infl_yoy,0.1880,0.1240,1.5157,0.1296,d_10y ~ d_policy + d_infl (quarterly),50,0.0635
+const,0.3916,0.2756,1.4206,0.1554,"d_10y, 2013-2019 only",26,0.1457
+policy_rate,0.7846,0.3269,2.4002,0.0164,"d_10y, 2013-2019 only",26,0.1457
+infl_yoy,-0.0441,0.0679,-0.6497,0.5159,"d_10y, 2013-2019 only",26,0.1457
+const,-0.0352,0.4012,-0.0876,0.9302,"d_10y, 2020-2026 only",24,0.3050
+policy_rate,-1.6988,0.6216,-2.7330,0.0063,"d_10y, 2020-2026 only",24,0.3050
+infl_yoy,0.3727,0.1748,2.1323,0.0330,"d_10y, 2020-2026 only",24,0.3050

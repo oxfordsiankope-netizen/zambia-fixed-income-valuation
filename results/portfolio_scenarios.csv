@@ -1,0 +1,24 @@
+scenario,avg_shift_bp,exact_return_pct,duration_only_pct,duration_convexity_pct,duration_error_pp,dur_conv_error_pp,loss_on_bank_holdings_kbn
+Parallel +100bp,100.0000,-4.4541,-4.6218,-4.4486,-0.1678,0.0054,1.7752
+Parallel -100bp,-100.0000,4.8008,4.6218,4.7950,-0.1790,-0.0058,-1.9134
+Parallel +200bp,200.0000,-8.5932,-9.2436,-8.5508,-0.6504,0.0424,3.4248
+Parallel +400bp (Basel cap for parallel shocks),400.0000,-16.0373,-18.4872,-15.7160,-2.4500,0.3213,6.3917
+Bear steepener (+100bp 2y rising to +400bp 15y),250.0000,-13.2224,-15.1302,-12.9707,-1.9077,0.2517,5.2698
+"Bull flattener (-300bp 2y, -100bp 15y)",-200.0000,7.2197,6.8599,7.2054,-0.3598,-0.0143,-2.8774
+Historical worst 12m (Apr 2018-Apr 2019),877.4667,-21.5870,-27.4996,-20.2653,-5.9125,1.3217,8.6035
+"PC1 level shock, +2 s.d. over 12m",548.2333,-18.9989,-22.3898,-18.5097,-3.3909,0.4892,7.5720
+PORTFOLIO: modified duration,,4.6218,,,,,
+PORTFOLIO: convexity,,34.6410,,,,,
+"Commercial banks' GRZ securities (K bn, Oct 2026)",,39.8550,,,,,
+weight 2y,,0.0360,,,,,
+weight 3y,,0.0897,,,,,
+weight 5y,,0.1551,,,,,
+weight 7y,,0.1388,,,,,
+weight 10y,,0.2966,,,,,
+weight 15y,,0.2838,,,,,
+yield 2y (%),,12.0000,,,,,
+yield 3y (%),,12.5900,,,,,
+yield 5y (%),,13.7029,,,,,
+yield 7y (%),,13.7500,,,,,
+yield 10y (%),,14.5000,,,,,
+yield 15y (%),,15.4500,,,,,

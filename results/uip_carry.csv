@@ -1,0 +1,11 @@
+stat,value
+months,155.0000
+mean_rate_differential_pp,17.6319
+mean_12m_depreciation_pct,13.0976
+mean_carry_excess_return_pp,9.0993
+share_months_carry_positive,0.5419
+uip_beta,0.2640
+uip_beta_se_hac,0.9594
+uip_beta_p_vs_0,0.7832
+uip_t_beta_eq_1,-0.7672
+uip_r2,0.0039
