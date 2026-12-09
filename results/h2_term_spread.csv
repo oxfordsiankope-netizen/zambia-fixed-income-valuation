@@ -1,0 +1,16 @@
+term,coef,se_hac,t,p,model,n,r2
+const,4.3536,3.2020,1.3597,0.1739,spread_obs ~ policy + infl + stress(2020Q4-2024Q2),55,0.6765
+policy_rate,-0.1436,0.2559,-0.5611,0.5748,spread_obs ~ policy + infl + stress(2020Q4-2024Q2),55,0.6765
+infl_yoy,-0.0828,0.1021,-0.8108,0.4175,spread_obs ~ policy + infl + stress(2020Q4-2024Q2),55,0.6765
+stress,8.5522,1.2170,7.0276,0.0000,spread_obs ~ policy + infl + stress(2020Q4-2024Q2),55,0.6765
+const,7.0981,3.9821,1.7825,0.0747,spread_obs ~ policy + infl + stress(2019Q1-2024Q2),55,0.3987
+policy_rate,-0.4755,0.3524,-1.3492,0.1773,spread_obs ~ policy + infl + stress(2019Q1-2024Q2),55,0.3987
+infl_yoy,0.0669,0.1601,0.4180,0.6759,spread_obs ~ policy + infl + stress(2019Q1-2024Q2),55,0.3987
+stress_wide,4.2774,2.9468,1.4515,0.1466,spread_obs ~ policy + infl + stress(2019Q1-2024Q2),55,0.3987
+const,13.4833,5.4739,2.4632,0.0138,spread_obs ~ policy + infl (no stress term),55,0.3069
+policy_rate,-1.0622,0.3920,-2.7100,0.0067,spread_obs ~ policy + infl (no stress term),55,0.3069
+infl_yoy,0.2332,0.1210,1.9282,0.0538,spread_obs ~ policy + infl (no stress term),55,0.3069
+const,1.0078,4.0478,0.2490,0.8034,NS zero spread ~ policy + infl + stress (robustness),55,0.6878
+policy_rate,0.3269,0.3145,1.0395,0.2986,NS zero spread ~ policy + infl + stress (robustness),55,0.6878
+infl_yoy,-0.1332,0.1226,-1.0866,0.2772,NS zero spread ~ policy + infl + stress (robustness),55,0.6878
+stress,11.4034,1.4299,7.9751,0.0000,NS zero spread ~ policy + infl + stress (robustness),55,0.6878
