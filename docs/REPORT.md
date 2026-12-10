@@ -2,16 +2,19 @@
 
 *Evidence from Bank of Zambia auction data*
 
-**Author:** Emmanuel Siankope · **Data to:** 20 November 2026 · **Code:** `scripts/`, `src/`, `sql/`
+**Author:** Emmanuel Siankope · **Data:** auctions to 20 November 2026; CPI to October 2026 (see Section 3) · **Code:** `scripts/`, `src/`, `sql/`
 
 ---
 
 ## Executive summary
 
-1. **GRZ bonds can be valued from public BoZ data, and the pricing engine
-   reproduces BoZ's own prices.** For 93% of first-time bond sales in
-   2017–2023 (220 of 236), the model price equals BoZ's published cut-off price
-   to within K0.01 per K100. For the November 2026 re-issues, which carry
+1. **GRZ bonds can be valued from public BoZ data, and calculated prices
+   reconcile with BoZ's published prices.** For 220 of 236 first observed sales
+   of an ISIN in the 2017–2023 auction files (93%), the price calculated from
+   BoZ's published cut-off yield and coupon equals BoZ's published cut-off price
+   to within K0.01 per K100. "First observed" means the first sale of that ISIN
+   within the sample, not a confirmed first issue, and the check reconciles the
+   pricing convention rather than predicting prices out of sample. For the November 2026 re-issues, which carry
    accrued interest, the error is K0.006 (7-year) to K0.15 (15-year) per K100,
    or less than 3 basis points in yield.
 2. **The short end follows the BoZ Policy Rate. The long end did not, and was
@@ -31,7 +34,9 @@
    predict rising short rates. The slope coefficient is −0.35 against a
    theoretical value of 1 (t = −9.4). The spread mainly measures a time-varying
    risk premium.
-4. **Interest-rate risk is large, and duration alone misstates it.** A portfolio
+4. **Interest-rate risk is large, and duration alone misstates it.** These are
+   illustrative scenarios: banks' actual holdings by maturity are not published,
+   so the portfolios below rest on assumed tenor mixes. A portfolio
    with the tenor mix of the outstanding stock, valued as new par bonds, has a
    modified duration of 4.6, and a +400 bp parallel shock (the Basel cap) costs
    16.0% of value. Valuing instead the bonds actually sold at 2017–2026 auctions,
@@ -93,7 +98,7 @@ Modified duration D = −(1/P)·dP/dy gives the first-order price change. Convex
 C = (1/P)·d²P/dy² adds the second-order correction:
 ΔP/P ≈ −D·Δy + ½·C·(Δy)². The quadratic term is negligible for 10 bp moves and
 large for 500 bp moves, which is why convexity matters more in Zambia than in
-low-volatility markets. A useful property for interviews: as yields rise,
+low-volatility markets. A related property matters here: as yields rise,
 duration falls. A perpetuity's Macaulay duration is (1 + y/2)/y, about 6.4 years
 at 17%. Very long GRZ bonds therefore cannot have long durations at current
 yields, whatever their maturity.
@@ -132,7 +137,16 @@ The core dataset is BoZ's weekly series of cut-off yields on bills and bonds
 prospectus for auction 08/2026/BA, the BoZ Policy Rate, CPI, the K/USD rate,
 outstanding bonds by tenor, banks' holdings, and the US 1-year Treasury yield
 (FRED). Full provenance, variable definitions and quality checks are in
-`docs/DATA_SOURCES.md`. Three data decisions shape the results:
+`docs/DATA_SOURCES.md`.
+
+**Data coverage.** Data were downloaded on 9 December 2026, but the series end
+at different dates. Auction yields run to the 20 November 2026 auction and the
+policy rate to November 2026; the BoZ Fortnightly Statistics workbook ends on 13 November 2026;
+CPI inflation ends in October 2026, so real returns (Section 8) stop there;
+outstanding bonds by tenor and banks' holdings are end-October 2026. November
+2026 inflation is not in that workbook and is not included. None of the indicators should be read as current to December 2026.
+
+Three data decisions shape the results:
 
 * **Thin auctions are removed.** 32 tenor-months with less than K1 million
   allotted (often a few thousand kwacha) are set to missing, together with the
@@ -147,23 +161,29 @@ outstanding bonds by tenor, banks' holdings, and the US 1-year Treasury yield
 
 ## 4. Valuation (RQ1)
 
-### 4.1 Validating the pricing engine against BoZ prices
+### 4.1 Reconciling calculated prices with BoZ published prices
 
 BoZ publishes a cut-off *price* for each allotment. Pricing a bond with its full
-nominal tenor at the published yield and coupon gives:
+nominal tenor at the published yield and coupon, and comparing the result with
+the published price, gives the reconciliation below. Because the inputs are
+BoZ's own published yield and coupon, this checks that the pricing convention is
+the same as BoZ's. It is not an independent or out-of-sample prediction of
+prices.
 
 **Table 1. Model vs BoZ published price, 2017–2023 auctions**
 
 | Allotment | n | Exact match (< K0.01 per K100) | Median absolute error |
 |---|---|---|---|
-| First sale of the ISIN in the sample | 236 | 93.2% | K0.00003 |
+| First observed sale of the ISIN in the sample | 236 | 93.2% | K0.00003 |
 | Later sale (re-opening) of the same ISIN | 136 | 0% | K2.54 |
 
 *Source: `results/pricing_validation_summary.csv`.*
 
-**Interpretation.** For new issues the formula is BoZ's formula: semi-annual
-compounding, full periods, no rounding. The 16 first-sale mismatches are almost
-certainly re-openings of bonds first sold before February 2017, the start of the
+**Interpretation.** The code flags the first sale of each ISIN *within the
+available files*; it cannot confirm that every one of the 236 is the bond's
+first-ever issue. Where the bond is new, the formula is BoZ's formula:
+semi-annual compounding, full periods, no rounding. The 16 first-observed-sale
+mismatches are most likely re-openings of bonds first sold before February 2017, the start of the
 parsed files. Re-openings never match, because they have fewer than the nominal
 number of years left. This matters for analysis. The BoZ yield table labels each
 yield by its *original* tenor, so a "10-year" yield is often a 9.2-year yield.
@@ -414,6 +434,11 @@ probably *understate* true volatility (Section 9).
 
 ### 7.2 Scenario analysis for a GRZ bond portfolio
 
+These are illustrative portfolio scenarios. Commercial banks' actual GRZ bond
+holdings by maturity are not publicly available, so the kwacha losses below
+apply assumed tenor mixes to banks' published total holdings (K39.9 billion).
+They are not estimates of any bank's actual loss.
+
 The portfolio holds the tenor mix of the outstanding stock in October 2026
 (2y 3.6%, 3y 9.0%, 5y 15.5%, 7y 13.9%, 10y 29.7%, 15y 28.4%), priced as par bonds
 at the 20 November 2026 auction yields. The 5-year, not offered, is read from the
@@ -574,8 +599,9 @@ the 2015 and 2020 depreciations wiped out years of carry within months.
 
 ## 10. Conclusions
 
-* **RQ1.** BoZ's pricing convention can be reproduced exactly for new issues and
-  to within 3 bp for re-issues. The November 2026 re-issues are premium callable
+* **RQ1.** BoZ's pricing convention can be reproduced: calculated prices
+  reconcile with published cut-off prices for 93% of first observed sales of an
+  ISIN in the sample, and to within 3 bp for the November 2026 re-issues. The November 2026 re-issues are premium callable
   bonds, so yield to worst (yield to the first call date) is the relevant yield,
   0.4–0.9 points below the quoted yield. At 15–17% yields, durations are short
   (5–6 years even at 20-year maturity).
@@ -587,7 +613,8 @@ the 2015 and 2020 depreciations wiped out years of carry within months.
   slope of the curve does not forecast policy rates.
 * **RQ3.** Rate risk is large: one year in two brings a move above 200 bp, and the
   worst observed year would cost about a fifth of a bond portfolio's value
-  (K8.4–9.4 billion for banks under every holding assumption tested). A +400 bp
+  (K8.4–9.4 billion for banks under every holding assumption tested; these are
+  illustrative scenarios, because banks' holdings by maturity are not published). A +400 bp
   parallel shock would cost K4.7–6.4 billion, depending on banks' unpublished
   tenor mix.
   Duration-only measures overstate such losses by up to 6 points. Duration risk
@@ -631,7 +658,8 @@ These follow from the evidence above and are specific to the Zambian market.
 **For investors**
 9. Recognise that the 2024–2026 bond returns are not a guide to future
    returns. They reflect a one-time fall in sovereign risk. At November 2026
-   yields (14.5% on 10-year bonds, 6.3% inflation), the forward-looking real
+   yields (14.5% on 10-year bonds) and October 2026 inflation (6.3%, the latest
+   CPI in the data), the forward-looking real
    yield is about 8 points before tax, and the after-tax yield is 2.4–3.4 points
    lower again.
 

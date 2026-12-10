@@ -98,9 +98,9 @@ regression, Fama, 1984).
    tenor-by-tenor price record for GRZ bonds. Secondary-market quotes from the
    Lusaka Securities Exchange are sparse and not available as a public time
    series.
-2. **Pricing engine validated on real prices.** Before using any valuation
-   formula, I check it against the cut-off prices BoZ published for 372 auction
-   allotments. Unit tests pin the formulas to textbook identities.
+2. **Pricing engine reconciled with published prices.** Before using any valuation
+   formula, I reconcile its prices with the cut-off prices BoZ published for 372
+   auction allotments. Unit tests pin the formulas to textbook identities.
 3. **Nelson–Siegel fitted to mixed instruments.** Bills are matched as zero
    rates. Bonds are matched in price space, using their actual coupons (9–14%
    before 2024, at-par after), with errors scaled by price × duration so they

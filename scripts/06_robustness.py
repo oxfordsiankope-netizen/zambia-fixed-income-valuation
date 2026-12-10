@@ -1,6 +1,6 @@
-"""Robustness checks added in the Stage 2 audit (December 2026).
+"""Robustness checks added in the December 2026 audit.
 
-Three questions raised by the Stage 1 review:
+Three questions raised in review:
 
 Part A  H2 window sensitivity. Is the "stress-period" widening of the 10y-1y
         spread specific to the default-to-restructuring window (2020Q4-2024Q2),

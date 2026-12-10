@@ -1,4 +1,4 @@
-# Versions used for the Stage 2 audit rebuild (Python 3.13, Linux, 9 Dec 2026).
+# Versions used for the December 2026 audit rebuild (Python 3.13, Linux, 9 Dec 2026).
 # The full pipeline reproduced every committed CSV with these versions.
 numpy==2.5.5
 pandas==3.1.2
