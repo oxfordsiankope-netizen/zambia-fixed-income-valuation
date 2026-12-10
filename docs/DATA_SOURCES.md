@@ -53,7 +53,7 @@ yields are simple Actual/365 yields. Bond yields are compounded semi-annually.
   17 Feb). The second is the decision. The first appears to be a data-entry error.
 * **Inflation dates.** Some months are stamped on the 2nd–7th day. Each row is
   one calendar month and is mapped to month-end. October 2026 annual inflation
-  (6.3%) matches the ZamStats release used in Project 2.
+  (6.3%) matches the ZamStats release used in the author's companion study of exchange-rate pass-through.
 * **Discrepancies with the auction result files.** For the 21 Aug 2026 auction
   the sheet shows a 2-year yield of 13.00%, while the BoZ results file shows
   13.99%. For the 25 Sep 2026 auction (dated 18 Sep in the sheet) the sheet

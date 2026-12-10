@@ -1,8 +1,20 @@
 # Valuing Zambian Government Bonds and Their Interest-Rate Risk, 2013–2026
 
-A fixed-income research project on Government of the Republic of Zambia (GRZ)
-bonds, built from Bank of Zambia (BoZ) public data: 26 years of weekly auction
-yields, about 100 auction result files and a bond prospectus.
+An independent fixed-income research project on Government of the Republic of
+Zambia (GRZ) bonds, built entirely from Bank of Zambia (BoZ) public data: 26
+years of weekly auction yields, about 100 auction result files and a bond
+prospectus. The project values the bonds, studies the yield curve and measures
+interest-rate risk, with every number reproducible from the committed data and
+code.
+
+**Author:** Emmanuel Siankope (BSc Economics and Finance) · **Data:** auctions to
+20 November 2026, CPI to October 2026 · **Status:** complete, independently
+re-checked in December 2026 ([audit](docs/AUDIT_2026-12.md))
+
+> **Independence.** Personal research using only published data. It was not
+> commissioned, reviewed or endorsed by the Bank of Zambia, the Ministry of
+> Finance and National Planning or any other institution, and it uses no
+> confidential information. Nothing here is investment advice.
 
 **Objective.** To find out what GRZ bonds are worth, how much their value can
 change when yields move, and whether holding long bonds has been rewarded,
@@ -17,10 +29,30 @@ using only public data. Three research questions follow from it:
 Every module in the repository serves one of these questions; the map is under
 *Repository layout*.
 
-**Read first:** [`docs/REPORT.md`](docs/REPORT.md) (full report) ·
-[`docs/RESEARCH_DESIGN.md`](docs/RESEARCH_DESIGN.md) (questions, theory, hypotheses, references) ·
-[`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) (provenance and quality checks) ·
-[`docs/INTERVIEW_GUIDE.md`](docs/INTERVIEW_GUIDE.md)
+## Research deliverables
+
+| Document | Contents |
+|---|---|
+| [`docs/REPORT.md`](docs/REPORT.md) | Full research report: data, methods, results, limitations, conclusions and recommendations |
+| [`docs/RESEARCH_DESIGN.md`](docs/RESEARCH_DESIGN.md) | Research questions, theory, hypotheses and references, set out before estimation |
+| [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) | Data provenance, variable definitions and quality checks |
+| [`docs/AUDIT_2026-12.md`](docs/AUDIT_2026-12.md) | Independent re-calculation and reproducibility checks |
+| [`figures/`](figures/) and [`results/`](results/) | Every chart and table cited in the report |
+
+## Methods
+
+* **Bond valuation:** semi-annual pricing, yield to maturity, accrued interest,
+  yield to call and after-tax yield, reconciled with BoZ's published auction
+  prices.
+* **Term structure:** Nelson–Siegel curves fitted to bills and coupon bonds,
+  principal component analysis of curve changes, and time-series regressions
+  with Newey–West (HAC) standard errors for policy transmission, the post-default
+  term spread and the expectations hypothesis.
+* **Risk and return:** modified duration, convexity and full repricing under
+  Basel-style and historical yield shocks, holding-period returns (nominal, real
+  and in US dollars) and carry against depreciation.
+* **Robustness:** alternative estimation windows, placebo windows, curve-fit
+  quality checks and alternative portfolio holdings.
 
 ## Key findings
 
@@ -102,5 +134,4 @@ so real returns run to October 2026; bank holdings and the outstanding stock
 by tenor are end-October 2026. November 2026 inflation is not in the BoZ
 workbook used and is not included.
 
-*Part of a six-project portfolio. Project 2 (exchange-rate pass-through to
-inflation in Zambia) is a separate repository.*
+*Related research:* [Exchange rate pass-through to consumer prices in Zambia](https://github.com/oxfordsiankope-netizen/zambia-exchange-rate-pass-through).

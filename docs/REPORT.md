@@ -98,7 +98,7 @@ Modified duration D = −(1/P)·dP/dy gives the first-order price change. Convex
 C = (1/P)·d²P/dy² adds the second-order correction:
 ΔP/P ≈ −D·Δy + ½·C·(Δy)². The quadratic term is negligible for 10 bp moves and
 large for 500 bp moves, which is why convexity matters more in Zambia than in
-low-volatility markets. A useful property for interviews: as yields rise,
+low-volatility markets. A related property matters here: as yields rise,
 duration falls. A perpetuity's Macaulay duration is (1 + y/2)/y, about 6.4 years
 at 17%. Very long GRZ bonds therefore cannot have long durations at current
 yields, whatever their maturity.
