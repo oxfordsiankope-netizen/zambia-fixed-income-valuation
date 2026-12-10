@@ -26,11 +26,11 @@ Every module in the repository serves one of these questions; the map is under
 
 | Question | Finding |
 |---|---|
-| Can GRZ bonds be priced from public data? | Yes. The engine reproduces BoZ's published cut-off price exactly for 93% of new issues (2017–2023), and the Nov 2026 re-issues to within 3 bp of yield. |
+| Can GRZ bonds be priced from public data? | Yes. As a reconciliation check, prices calculated from BoZ's published cut-off yields and coupons equal BoZ's published cut-off prices (within K0.01 per K100) for 220 of 236 first observed sales of an ISIN in the 2017–2023 auction files (93%). "First observed" means the first sale of that ISIN within the sample; some may be re-openings of bonds first sold earlier. The Nov 2026 re-issues reconcile to within 3 bp of yield. This checks the pricing convention; it is not an out-of-sample prediction. |
 | What drives the short end? | The policy rate: the 364-day yield moves 0.92 per 1-point policy change (p = 0.009). |
 | What drives the long end? | Not the policy rate. After the 2020 default the 10y–1y spread was 6–9 points wider than policy and inflation explain, for every window starting after mid-2020 (8.6 for default-to-exchange), and it only narrowed in 2025. The timing fits a sovereign-risk premium, but bond supply, foreign exits and low bill rates fit it too. |
 | Does the curve forecast rates? | No. The expectations hypothesis is rejected (slope −0.35 vs 1). |
-| How big is rate risk? | Portfolio duration 3.3–4.6, depending on what banks hold (not published). +400 bp costs 11.7–16.0%, K4.7–6.4 bn on banks' K39.9 bn of GRZ bonds. Zambia's worst 12 months (+877 bp) cost about 21–24% under every mix tested, K8.4–9.4 bn. Duration alone overstates that loss by about 6 points. |
+| How big is rate risk? | Illustrative scenarios only: banks' actual holdings by maturity are not published, so the portfolio is built from assumed tenor mixes. Under those assumptions duration is 3.3–4.6, and +400 bp costs 11.7–16.0%, or K4.7–6.4 bn if applied to banks' K39.9 bn of GRZ bonds. Zambia's worst 12 months (+877 bp) cost about 21–24% under every mix tested, K8.4–9.4 bn. Duration alone overstates that loss by about 6 points. |
 | Was duration rewarded? | 10-year bonds beat 364-day bills by 5.9 points a year in 2013–2026 (not significant: t = 1.4, or 1.2 with autocorrelation-robust errors), mostly in the 2024–2026 re-pricing. |
 | How reliable is the fitted curve? | Nelson–Siegel errors average about 1 point (about 0.4 in 2025–26), mainly at the bill–bond boundary. The main tests use observed yields; the curve-based checks are unchanged when badly fitted months are dropped. |
 | Biggest caveat | Auction yields are partly managed. In Nov 2026 long re-issues drew bids of 4–8% of the amount offered at unchanged yields, so true risk is likely larger. |
@@ -51,7 +51,7 @@ scripts/05_risk_returns.py    Q3: stress scenarios, holding-period returns, carr
 scripts/06_robustness.py      Q2–Q3: window, curve-fit and holding-assumption checks
 scripts/run_sql.py            Runs the sql/ files without the sqlite3 shell
 sql/                 Profiling, data-quality checks and auction-demand queries (SQLite)
-tests/               23 unit tests, including reproduction of real BoZ prices
+tests/               23 unit tests, including reconciliation with published BoZ prices
 results/, figures/   Every table and chart cited in the report
 ```
 
@@ -74,7 +74,7 @@ differs from the committed one.
 | Item | Status |
 |---|---|
 | Full pipeline rebuilt in a clean environment (Python 3.13, pinned versions) | **Verified.** Every committed CSV and figure was reproduced exactly; the SQLite file differs only in the last digit of some floating-point values. |
-| Bond prices reproduce BoZ's published cut-off prices (93% of first sales) | **Verified** with a separate closed-form formula. |
+| Calculated prices reconcile with BoZ's published cut-off prices (220 of 236 first observed sales of an ISIN, 93%) | **Verified** with a separate closed-form formula. |
 | Duration, convexity and scenario returns | **Verified** with closed-form formulas (portfolio duration 4.62, +400 bp −16.04%). |
 | H2 regression and its HAC standard errors | **Verified** with an independent matrix calculation. |
 | SQL files | **Verified**: all four run on the rebuilt database. |
@@ -94,6 +94,13 @@ All data are public: the BoZ Fortnightly Statistics workbook, BoZ bond auction
 results and prospectus (via the BoZ website and its public JSON:API), BoZ
 Monetary Policy Rate decisions, and FRED series GS1. No data are simulated. See
 [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
+
+**Data coverage.** Data were downloaded on 9 December 2026, but not every
+series runs to that date. Auction yields run to the 20 November 2026 auction;
+the BoZ workbook ends on 13 November 2026; CPI inflation ends in October 2026,
+so real returns run to October 2026; bank holdings and the outstanding stock
+by tenor are end-October 2026. November 2026 inflation is not in the BoZ
+workbook used and is not included.
 
 *Part of a six-project portfolio. Project 2 (exchange-rate pass-through to
 inflation in Zambia) is a separate repository.*

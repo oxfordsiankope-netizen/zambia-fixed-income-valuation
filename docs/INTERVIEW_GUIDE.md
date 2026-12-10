@@ -10,8 +10,8 @@ quiz questions with model answers. Cover the answers, answer out loud, then chec
 
 > "I built a fixed-income analysis of Zambian government bonds from Bank of
 > Zambia data: 26 years of weekly auction yields and about 100 auction result
-> files. I first checked my pricing engine against BoZ's own published prices.
-> It matches 93% of new issues exactly. Then I fitted yield curves, tested what
+> files. I first reconciled my calculated prices with BoZ's own published
+> prices: they match for 220 of 236 first observed sales of a bond in my sample. Then I fitted yield curves, tested what
 > drives them, and stress-tested a bond portfolio. The main findings: the short
 > end follows the policy rate, but the long end does not. After the 2020 default
 > the long end stood 6 to 9 points further above bills than policy and inflation
@@ -55,11 +55,12 @@ limits, and a one-line interview answer.
 yield into a price. *Why:* every other result depends on prices being right.
 *How:* discount each semi-annual coupon and the principal at y/2 per half-year;
 the yield is the rate that makes that sum equal the price (found by root-finding).
-*Result:* reproduces BoZ's own price exactly for 93% of first-time sales; re-checked
+*Result:* reconciles with BoZ's published price for 93% of first observed sales of an ISIN in the sample; re-checked
 with the textbook annuity formula in the audit. *Limits:* re-openings need the
 exact settlement and coupon dates, so they do not match exactly. *Say:* "I
-validated my pricer against the central bank's published prices before trusting
-anything built on it."
+reconciled my pricer with the central bank's published prices before trusting
+anything built on it. It uses BoZ's own yields, so it checks the convention; it is
+not a forecast."
 
 **Duration and convexity.** *What:* duration is the % price change for a 1-point
 yield change; convexity corrects for the curve in the price–yield line. *Why:*
@@ -293,9 +294,9 @@ are not public. *Say:* "I show a range because the holdings aren't published."
 
 ## 7. Numbers to remember
 
-* 93% of new-issue prices reproduced exactly. Re-issues within 3 bp.
+* 220 of 236 first observed sales (93%) reconcile with BoZ's published price. Re-issues within 3 bp.
 * Policy → 364-day: 0.92. Stress spread: +8.6 pp (6.3–9.3 for windows starting after mid-2020). EH slope: −0.35.
-* Portfolio duration 4.62 (3.30 for bonds actually issued), convexity 34.6. +400 bp → −11.7% to −16.0% (K4.7–6.4 bn for banks). Worst year → about −21% (K8.4–9.4 bn).
+* Portfolio duration 4.62 (3.30 for bonds actually issued), convexity 34.6. +400 bp → −11.7% to −16.0% (K4.7–6.4 bn for banks, illustrative: holdings by maturity not published). Worst year → about −21% (K8.4–9.4 bn).
 * Nelson–Siegel error about 1 point on average, about 0.4 in 2025–26.
 * 10-year excess return over bills ≈ 5.9 pp a year (t = 1.4); 2024–2026: +23 pp a year.
 * November 2026: 10-year 14.5%, inflation 6.3%, policy rate 10.75%.
