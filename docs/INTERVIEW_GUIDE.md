@@ -299,4 +299,4 @@ are not public. *Say:* "I show a range because the holdings aren't published."
 * Portfolio duration 4.62 (3.30 for bonds actually issued), convexity 34.6. +400 bp → −11.7% to −16.0% (K4.7–6.4 bn for banks, illustrative: holdings by maturity not published). Worst year → about −21% (K8.4–9.4 bn).
 * Nelson–Siegel error about 1 point on average, about 0.4 in 2025–26.
 * 10-year excess return over bills ≈ 5.9 pp a year (t = 1.4); 2024–2026: +23 pp a year.
-* November 2026: 10-year 14.5%, inflation 6.3%, policy rate 10.75%.
+* November 2026 10-year yield: 14.5%. October 2026 inflation: 6.3% (latest CPI in the data). November 2026 policy rate: 10.75%.

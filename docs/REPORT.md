@@ -658,7 +658,8 @@ These follow from the evidence above and are specific to the Zambian market.
 **For investors**
 9. Recognise that the 2024–2026 bond returns are not a guide to future
    returns. They reflect a one-time fall in sovereign risk. At November 2026
-   yields (14.5% on 10-year bonds, 6.3% inflation), the forward-looking real
+   yields (14.5% on 10-year bonds) and October 2026 inflation (6.3%, the latest
+   CPI in the data), the forward-looking real
    yield is about 8 points before tax, and the after-tax yield is 2.4–3.4 points
    lower again.
 
