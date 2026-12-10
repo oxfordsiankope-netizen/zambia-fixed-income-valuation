@@ -278,12 +278,10 @@ are not public. *Say:* "I show a range because the holdings aren't published."
 > would over-fit, as found for Burundi. An affine model needs a long, clean,
 > liquid zero curve to identify the term premium, and I don't have that.
 
-**"Why only Python? Your portfolio says you use EViews and Stata."**
+**"Why Python and SQL?"**
 > Python suits this project: pricing, root-finding and curve fitting are
-> programming tasks. SQL was used for the auction database and quality checks. I
-> also wrote an EViews program for the H1–H3 regressions
-> (`eviews/term_structure_tests.prg`). I haven't been able to run it, so it is
-> labelled untested and I don't claim EViews results from it.
+> programming tasks, and statsmodels handles the regressions with Newey–West
+> errors. SQL was used for the auction database and quality checks.
 
 **"What would you do next?"**
 > (1) Get LuSE secondary-market trades to test how far auction yields deviate

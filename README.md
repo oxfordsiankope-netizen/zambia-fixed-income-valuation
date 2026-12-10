@@ -51,7 +51,6 @@ scripts/05_risk_returns.py    Q3: stress scenarios, holding-period returns, carr
 scripts/06_robustness.py      Q2–Q3: window, curve-fit and holding-assumption checks
 scripts/run_sql.py            Runs the sql/ files without the sqlite3 shell
 sql/                 Profiling, data-quality checks and auction-demand queries (SQLite)
-eviews/              EViews version of the H1–H3 regressions (UNTESTED, see below)
 tests/               23 unit tests, including reproduction of real BoZ prices
 results/, figures/   Every table and chart cited in the report
 ```
@@ -79,7 +78,6 @@ differs from the committed one.
 | Duration, convexity and scenario returns | **Verified** with closed-form formulas (portfolio duration 4.62, +400 bp −16.04%). |
 | H2 regression and its HAC standard errors | **Verified** with an independent matrix calculation. |
 | SQL files | **Verified**: all four run on the rebuilt database. |
-| EViews program | **Untested.** EViews was not available. The Python results are the reference. |
 | Economic interpretation (for example, sovereign risk as the cause of the wide spread) | Interpretation, not a tested result. See the report, Section 6. |
 
 ## Tools
@@ -89,10 +87,6 @@ differs from the committed one.
   scenario analysis.
 * **SQL** (SQLite): auction database, data-quality checks, auction-demand
   aggregation.
-* **EViews**: `eviews/term_structure_tests.prg` is written to replicate the
-  hypothesis tests. **It is untested**: EViews was not available in the build
-  environment, so the program has never been run and may need syntax fixes. The
-  Python results in `results/` are the reference.
 
 ## Data
 
